@@ -1,0 +1,46 @@
+@model IList<UTB.Casino.Domain.Entities.GameSession>
+
+<h1>Herní relace</h1>
+
+<table class="table table-dark">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Hra</th>
+            <th>Účet</th>
+            <th>Sázka</th>
+            <th>Výplata</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.Id</td>
+                <td>@x.Game?.Name</td>
+                <td>@x.AccountId</td>
+                <td>@x.BetAmount</td>
+                <td>@x.Exchange</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@x.Id">
+                        Upravit
+                    </a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@x.Id"
+                          method="post"
+                          class="d-inline">
+
+                        <button class="btn btn-sm btn-outline-danger">
+                            Smazat
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

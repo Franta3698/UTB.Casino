@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "UTB.Casino – virtuální kasino";
+}
+
+<section class="hero text-center">
+    <span class="eyebrow">VIRTUÁLNÍ KASÍNO</span>
+    <h1>Štěstí přeje <span>připraveným.</span></h1>
+    <p>Vyzkoušejte ruletu, automaty a kostky. Hrajte pouze s virtuálními kredity.</p>
+
+    <div class="d-flex gap-2 justify-content-center flex-wrap">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Game" asp-action="Index" class="btn btn-gold btn-lg">Prohlédnout hry</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-gold btn-lg">Vytvořit účet</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">Přihlásit se</a>
+        }
+    </div>
+</section>
+
+<div class="row g-4 mt-4">
+    <div class="col-md-4">
+        <a asp-controller="Game" asp-action="Play" asp-route-id="1" class="game-tile game-tile-link h-100">
+            <div class="game-symbol">♠</div>
+            <h2>Ruleta</h2>
+            <p>Tipněte číslo nebo barvu.</p>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="Game" asp-action="Play" asp-route-id="2" class="game-tile game-tile-link h-100">
+            <div class="game-symbol">🎰</div>
+            <h2>Automaty</h2>
+            <p>Spojte symboly na válcích.</p>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a asp-controller="Game" asp-action="Play" asp-route-id="3" class="game-tile game-tile-link h-100">
+            <div class="game-symbol">⚄</div>
+            <h2>Kostky</h2>
+            <p>Odhadněte součet dvou kostek.</p>
+        </a>
+    </div>
+</div>
+
+<p class="text-center text-secondary small mt-4">
+    Aplikace slouží pouze k demonstračním a studijním účelům.
+</p>

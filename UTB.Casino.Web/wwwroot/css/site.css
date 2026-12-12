@@ -1,0 +1,199 @@
+:root {
+    --bg: #101317;
+    --panel: #1a2028;
+    --gold: #d8b15c;
+    --gold2: #f0d48a;
+    --muted: #aab1ba;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    background: radial-gradient(ellipse at top, #252c35 0, #101317 52%);
+    color: #f4f2ec;
+    min-height: 100vh;
+}
+
+.casino-nav {
+    background: #0b0e12;
+    border-bottom: 1px solid #3c3425;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+    .navbar-brand span,
+    .hero h1 span {
+        color: var(--gold);
+    }
+
+.nav-link {
+    color: #d7dbe0 !important;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    border: 0;
+    color: #171717;
+    font-weight: 700;
+}
+
+    .btn-gold:hover {
+        background: #f5dc9b;
+        color: #111;
+    }
+
+.hero {
+    padding: 5rem 1rem 4rem;
+}
+
+    .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4.7rem);
+        font-weight: 800;
+        margin: .8rem 0;
+    }
+
+    .hero p {
+        color: var(--muted);
+        font-size: 1.15rem;
+        max-width: 620px;
+        margin: 0 auto 1.8rem;
+    }
+
+.eyebrow {
+    font-size: .75rem;
+    letter-spacing: .22em;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.game-tile,
+.auth-card {
+    background: linear-gradient(145deg, #202832, #171c23);
+    border: 1px solid #343d47;
+    border-radius: 18px;
+    padding: 1.6rem;
+    box-shadow: 0 16px 35px #0003;
+}
+
+    .game-tile h2 {
+        font-weight: 700;
+    }
+
+    .game-tile p {
+        color: var(--muted);
+    }
+
+.game-symbol {
+    font-size: 3.3rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.auth-card {
+    max-width: 560px;
+    margin-top: 2rem;
+}
+
+    .auth-card h1 {
+        margin: 1rem 0 1.5rem;
+        font-weight: 750;
+    }
+
+.form-control {
+    background: #11161c;
+    border-color: #424b55;
+    color: #fff;
+}
+
+    .form-control:focus {
+        background: #11161c;
+        color: #fff;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 .2rem #d8b15c30;
+    }
+
+.form-label {
+    color: #e5e2dc;
+}
+
+.table {
+    --bs-table-bg: transparent;
+    color: #eee;
+}
+
+.text-secondary {
+    color: #aab1ba !important;
+}
+
+a {
+    color: var(--gold2);
+}
+
+footer {
+    border-top: 1px solid #303741;
+    margin-top: 3rem;
+}
+
+@media(max-width: 576px) {
+    .hero {
+        padding: 3rem .5rem;
+    }
+
+    .auth-card {
+        padding: 1.2rem;
+    }
+}
+
+/* Odkazy na hry na úvodní stránce */
+.game-tile-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .18s ease, border-color .18s ease;
+}
+
+    .game-tile-link:hover {
+        color: inherit;
+        border-color: var(--gold);
+        transform: translateY(-3px);
+    }
+
+.navbar-user {
+    color: var(--gold) !important;
+}
+
+.btn-content {
+    flex: 0 0 auto;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.form-select {
+    background-color: #11161c;
+    border-color: #424b55;
+    color: #fff;
+}
+
+    .form-select:focus {
+        background-color: #11161c;
+        color: #fff;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 .2rem #d8b15c30;
+    }
+
+.form-text {
+    color: var(--muted) !important;
+}
+
+.btn-content {
+    display: inline-flex !important;
+    width: auto !important;
+    min-width: 0;
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+}

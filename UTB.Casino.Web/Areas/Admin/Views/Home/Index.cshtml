@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Administrace";
+}
+
+<h1>Administrace</h1>
+
+<div class="row g-3">
+    @foreach (var item in new[]
+    {
+        ("Hry", "Game"),
+        ("Uživatelé", "User"),
+        ("Herní účty", "Account"),
+        ("Bonusy", "Bonus"),
+        ("Transakce", "Transaction"),
+        ("Herní relace", "GameSession")
+    })
+    {
+        <div class="col-sm-6 col-lg-4">
+            <a class="game-tile d-block text-decoration-none"
+               asp-area="Admin"
+               asp-controller="@item.Item2"
+               asp-action="Index">
+
+                <h2>@item.Item1</h2>
+
+                <span class="text-secondary">
+                    Otevřít správu →
+                </span>
+            </a>
+        </div>
+    }
+</div>

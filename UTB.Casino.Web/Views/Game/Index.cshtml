@@ -1,0 +1,51 @@
+@model IList<UTB.Casino.Domain.Entities.Game>
+
+@{
+    ViewData["Title"] = "Herní lobby";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="eyebrow">VYBERTE SI HRU</div>
+
+        <h1>Herní lobby</h1>
+
+        <p class="text-secondary mb-0">
+            Zůstatek:
+            <strong class="text-light">
+                @(((decimal)ViewBag.Balance).ToString("N2")) Kč
+            </strong>
+        </p>
+    </div>
+
+    <a asp-action="History" class="btn btn-outline-light">
+        Historie her
+    </a>
+</div>
+
+<div class="row g-4">
+    @foreach (var game in Model)
+    {
+        <div class="col-md-4">
+            <div class="game-tile h-100">
+                <div class="game-symbol">
+                    @(game.Id == 1 ? "♣" : game.Id == 2 ? "🎰" : "⚄")
+                </div>
+
+                <h2>@game.Name</h2>
+
+                <p>@game.Description</p>
+
+                <p class="text-secondary">
+                    Minimální sázka: @game.Cost.ToString("N2") Kč
+                </p>
+
+                <a asp-action="Play"
+                   asp-route-id="@game.Id"
+                   class="btn btn-gold">
+                    Hrát
+                </a>
+            </div>
+        </div>
+    }
+</div>

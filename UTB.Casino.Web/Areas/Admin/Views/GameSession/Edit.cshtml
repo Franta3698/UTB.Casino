@@ -1,0 +1,60 @@
+@model UTB.Casino.Domain.Entities.GameSession
+
+<h1>Upravit herní relaci</h1>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="GameId" class="form-label">
+        </label>
+
+        <input asp-for="GameId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AccountId" class="form-label">
+        </label>
+
+        <input asp-for="AccountId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StartTime" class="form-label">
+        </label>
+
+        <input asp-for="StartTime" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EndTime" class="form-label">
+        </label>
+
+        <input asp-for="EndTime" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="BetAmount" class="form-label">
+        </label>
+
+        <input asp-for="BetAmount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Exchange" class="form-label">
+        </label>
+
+        <input asp-for="Exchange" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Result" class="form-label">
+        </label>
+
+        <input asp-for="Result" class="form-control" />
+    </div>
+
+    <button class="btn btn-gold">
+        Uložit
+    </button>
+</form>

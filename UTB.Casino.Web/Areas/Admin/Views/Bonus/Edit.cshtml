@@ -1,0 +1,52 @@
+@model UTB.Casino.Domain.Entities.Bonus
+
+<h1>Upravit bonus</h1>
+
+<form asp-action="Edit" method="post">
+    @if (Model.Id != 0)
+    {
+        <input asp-for="Id" type="hidden" />
+    }
+
+    <div asp-validation-summary="All" class="text-danger">
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">
+        </label>
+
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label">
+        </label>
+
+        <input asp-for="Amount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ValidUntil" class="form-label">
+        </label>
+
+        <input asp-for="ValidUntil" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AccountId" class="form-label">
+        </label>
+
+        <input asp-for="AccountId" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="IsUsed" class="form-check-input" />
+
+        <label asp-for="IsUsed" class="form-check-label">
+        </label>
+    </div>
+
+    <button class="btn btn-gold">
+        Uložit
+    </button>
+</form>
