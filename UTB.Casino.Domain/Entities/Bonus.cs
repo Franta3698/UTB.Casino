@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using UTB.Casino.Domain.Validation;
 
 namespace UTB.Casino.Domain.Entities;
 
@@ -7,7 +8,7 @@ public class Bonus : Entity<int>
     [Required, StringLength(100)]
     public string Title { get; set; } = string.Empty;
 
-    [Required, Range(typeof(decimal), "0.01", "100000")]
+    [Required, DecimalRange(0.01, 100000, ErrorMessage = "Hodnota bonusu musí být v rozsahu 0,01 až 100 000.")]
     public decimal Amount { get; set; }
 
     [Required]
