@@ -1,50 +1,152 @@
+@using System.Security.Claims
+@inject UTB.Casino.Application.Abstraction.IAccountAppService AccountService
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - UTB.Casino</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <link rel="icon" type="image/x-icon"
+          href="~/favicon.ico" asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css" asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/wallet.css" asp-append-version="true" />
 </head>
 <body>
+
     <nav class="navbar navbar-expand-lg navbar-dark casino-nav">
         <div class="container">
-            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">UTB<span>.CASINO</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+
+            <a class="navbar-brand"
+               asp-area=""
+               asp-controller="Home"
+               asp-action="Index">
+                UTB<span>.CASINO</span>
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="mainNav">
+
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Domů</a></li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-area=""
+                           asp-controller="Home"
+                           asp-action="Index">
+                            Domů
+                        </a>
+                    </li>
+
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Game" asp-action="Index">Hry</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Game" asp-action="History">Historie</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Game"
+                               asp-action="Index">
+                                Hry
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Game"
+                               asp-action="History">
+                                Historie
+                            </a>
+                        </li>
                     }
+
                     @if (User.IsInRole("Admin"))
                     {
-                        <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">Administrace</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area="Admin"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Administrace
+                            </a>
+                        </li>
                     }
+
                 </ul>
 
                 <div class="d-flex align-items-center gap-2">
+
                     @if (User.Identity?.IsAuthenticated == true)
                     {
-                        <span class="navbar-text navbar-user">@User.Identity.Name</span>
-                        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                        var userId = User.FindFirst(
+                            ClaimTypes.NameIdentifier)?.Value;
+
+                        decimal? balance = null;
+
+                        if (int.TryParse(userId, out int id))
+                        {
+                            balance = AccountService.GetByUserId(id)?.Balance;
+                        }
+
+                        <span class="navbar-text navbar-user">
+                            @User.Identity.Name
+                        </span>
+
+                        <a asp-area=""
+                           asp-controller="Wallet"
+                           asp-action="Index"
+                           class="btn btn-gold btn-sm">
+                            Kredity: @(balance?.ToString("N2") ?? "—")
+                        </a>
+
+                        <form asp-area=""
+                              asp-controller="Account"
+                              asp-action="Logout"
+                              method="post">
+
                             @Html.AntiForgeryToken()
-                            <button class="btn btn-outline-light btn-sm" type="submit">Odhlásit</button>
+
+                            <button class="btn btn-outline-light btn-sm"
+                                    type="submit">
+                                Odhlásit
+                            </button>
+
                         </form>
                     }
                     else
                     {
-                        <a asp-area="" asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-sm">Přihlášení</a>
-                        <a asp-area="" asp-controller="Account" asp-action="Register" class="btn btn-gold btn-sm">Registrace</a>
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Login"
+                           class="btn btn-outline-light btn-sm">
+                            Přihlášení
+                        </a>
+
+                        <a asp-area=""
+                           asp-controller="Account"
+                           asp-action="Register"
+                           class="btn btn-gold btn-sm">
+                            Registrace
+                        </a>
                     }
+
                 </div>
+
             </div>
+
         </div>
     </nav>
 
@@ -59,7 +161,9 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
-    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

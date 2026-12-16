@@ -1,6 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-
-namespace UTB.Casino.ViewModels;
+namespace UTB.Casino.Application.ViewModels;
 
 public class TransactionViewModel
 {

@@ -61,6 +61,7 @@ builder.Services.AddScoped<IAuthenticationAppService, AuthenticationAppService>(
 builder.Services.AddScoped<IAdminDataService, AdminDataService>();
 builder.Services.AddScoped<IAdminUserService, AdminUserService>();
 
+
 var app = builder.Build();
 
 // HTTP pipeline

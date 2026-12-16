@@ -88,5 +88,6 @@ public class CasinoDbContext : IdentityDbContext<User, Role, int>
             .HasOne(bonus => bonus.Account)
             .WithMany(account => account.Bonuses)
             .HasForeignKey(bonus => bonus.AccountId);
+        
     }
 }
