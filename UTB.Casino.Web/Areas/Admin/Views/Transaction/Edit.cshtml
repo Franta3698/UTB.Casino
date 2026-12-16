@@ -1,0 +1,46 @@
+@model UTB.Casino.Domain.Entities.Transaction
+
+<h1>Upravit transakci</h1>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label">
+        </label>
+
+        <input asp-for="Amount" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label">
+        </label>
+
+        <input asp-for="Type" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Date" class="form-label">
+        </label>
+
+        <input asp-for="Date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">
+        </label>
+
+        <input asp-for="Description" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AccountId" class="form-label">
+        </label>
+
+        <input asp-for="AccountId" class="form-control" />
+    </div>
+
+    <button class="btn btn-gold">
+        Uložit
+    </button>
+</form>

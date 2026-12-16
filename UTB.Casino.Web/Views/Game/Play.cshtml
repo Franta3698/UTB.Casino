@@ -1,0 +1,113 @@
+@model UTB.Casino.Application.ViewModels.PlayViewModel
+
+@{
+    ViewData["Title"] = "Hrát";
+    var gameName = Model.GameId == 1 ? "Ruleta" : Model.GameId == 2 ? "Automaty" : "Kostky";
+}
+
+<div class="auth-card mx-auto">
+    <a asp-area="" asp-controller="Game" asp-action="Index" class="text-secondary">← Zpět do lobby</a>
+    <h1 class="mt-3">@gameName</h1>
+
+    @if (Model.LastSession != null)
+    {
+        var netResult = Model.LastSession.Exchange - Model.LastSession.BetAmount;
+
+        <div class="mt-3 mb-4 p-3 rounded border border-secondary">
+            <div class="small text-secondary mb-1">Výsledek poslední hry</div>
+            <div class="fw-semibold mb-2">@Model.LastSession.Result</div>
+
+            <div class="small text-secondary">
+                Sázka:
+                @Model.LastSession.BetAmount.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("cs-CZ")) Kč
+            </div>
+
+            <div class="small text-secondary">
+                Výplata:
+                @Model.LastSession.Exchange.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("cs-CZ")) Kč
+            </div>
+
+            <div class="fw-bold mt-1 @(netResult > 0 ? "text-success" : netResult < 0 ? "text-danger" : "text-secondary")">
+                @(netResult > 0 ? "Výhra: +" : netResult < 0 ? "Prohra: " : "Výsledek: ")
+                @netResult.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("cs-CZ")) Kč
+            </div>
+        </div>
+    }
+
+    <form asp-area="" asp-controller="Game" asp-action="Play" method="post">
+        <input asp-for="GameId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Bet" class="form-label">Výše sázky (Kč)</label>
+            <input asp-for="Bet" class="form-control" type="text" inputmode="decimal" placeholder="Např. 10,00" />
+            <span asp-validation-for="Bet" class="text-danger"></span>
+        </div>
+
+        @if (Model.GameId == 1)
+        {
+            <div class="mb-3">
+                <label asp-for="Choice" class="form-label">Typ tipu</label>
+                <select asp-for="Choice" class="form-select" id="rouletteChoice">
+                    <option value="red">Červená</option>
+                    <option value="black">Černá</option>
+                    <option value="number">Konkrétní číslo</option>
+                </select>
+                <span asp-validation-for="Choice" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3" id="rouletteNumberContainer" hidden>
+                <label asp-for="RouletteNumber" class="form-label">Číslo (0–36)</label>
+                <input asp-for="RouletteNumber" class="form-control" type="number" min="0" max="36" />
+                <span asp-validation-for="RouletteNumber" class="text-danger"></span>
+            </div>
+        }
+        else if (Model.GameId == 2)
+        {
+            <div class="mb-3">
+                <label asp-for="Choice" class="form-label">Typ sázky</label>
+                <select asp-for="Choice" class="form-select">
+                    <option value="any">Libovolná kombinace</option>
+                </select>
+                <div class="form-text text-secondary">Výherní kombinace se vyhodnotí automaticky.</div>
+            </div>
+        }
+        else if (Model.GameId == 3)
+        {
+            <div class="mb-3">
+                <label asp-for="Choice" class="form-label">Tipovaný součet (2–12)</label>
+                <select asp-for="Choice" class="form-select">
+                    @for (var number = 2; number <= 12; number++)
+                    {
+                        <option value="@number">@number</option>
+                    }
+                </select>
+                <span asp-validation-for="Choice" class="text-danger"></span>
+            </div>
+        }
+
+        <button class="btn btn-gold w-100" type="submit">@(Model.GameId == 1 ? "Roztočit ruletu" : Model.GameId == 2 ? "Spustit automaty" : "Hodit kostkami")</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (() => {
+            const choice = document.getElementById('rouletteChoice');
+            const numberContainer = document.getElementById('rouletteNumberContainer');
+
+            if (!(choice instanceof HTMLSelectElement) || !numberContainer) {
+                return;
+            }
+
+            const updateNumberVisibility = () => {
+                const showNumber = choice.value === 'number';
+                numberContainer.hidden = !showNumber;
+            };
+
+            choice.addEventListener('change', updateNumberVisibility);
+            updateNumberVisibility();
+        })();
+    </script>
+}

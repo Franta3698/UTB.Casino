@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+**/.vs/
+*.user
+*.suo
+
+# Build output
+**/bin/
+**/obj/
+
+# User-specific settings and secrets
+**/appsettings.Local.json
+**/secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db

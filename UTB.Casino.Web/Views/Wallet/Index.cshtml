@@ -1,0 +1,126 @@
+@model UTB.Casino.Application.ViewModels.WalletViewModel
+
+@{
+    ViewData["Title"] = "Kredity";
+}
+
+<div class="container wallet-page">
+
+    <h1 class="mb-4">Můj účet</h1>
+
+    <div class="card bg-dark text-light border-secondary">
+        <div class="card-body p-4">
+
+            <h5 class="text-secondary">
+                Aktuální virtuální zůstatek
+            </h5>
+
+            <h2 class="display-5 fw-bold text-warning">
+                @Model.Balance.ToString("N2")
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Studijní simulace – bez skutečné peněžní hodnoty.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="card bg-dark text-light border-secondary mt-4">
+        <div class="card-body p-4">
+
+            <h3 class="mb-4">Přidat kredity</h3>
+
+            <form asp-controller="Wallet"
+                  asp-action="UpdateBalance"
+                  method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label for="amount" class="form-label">
+                        Částka k přičtení
+                    </label>
+
+                    <input type="number"
+                           id="amount"
+                           name="amount"
+                           class="form-control"
+                           placeholder="Zadejte částku"
+                           min="1"
+                           step="any"
+                           required />
+                </div>
+
+                <input type="hidden"
+                       id="targetValue"
+                       name="value"
+                       value="@Model.Balance" />
+
+                <button type="submit"
+                        class="btn btn-gold">
+                    Přidat kredity
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card bg-dark text-light border-secondary mt-4">
+        <div class="card-body p-4">
+
+            <h3 class="mb-4">Vybrat kredity</h3>
+
+            <form asp-controller="Wallet"
+                  asp-action="Withdraw"
+                  method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label for="withdrawAmount" class="form-label">
+                        Částka k výběru
+                    </label>
+
+                <input type="number"
+                       id="withdrawAmount"
+                       name="amount"
+                       class="form-control"
+                       placeholder="Zadejte částku"
+                       min="1"
+                max="@Model.Balance.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                       step="any"
+                       required />
+                </div>
+
+                <button type="submit"
+                        class="btn btn-gold">
+                    Vybrat kredity
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+<script>
+    (function () {
+        const currentBalance = Number("@Model.Balance.ToString(System.Globalization.CultureInfo.InvariantCulture)");
+        const amountInput = document.getElementById("amount");
+        const targetValueInput = document.getElementById("targetValue");
+        const form = targetValueInput.closest("form");
+
+        function syncTargetValue() {
+            const amount = parseFloat(amountInput.value);
+            if (!Number.isNaN(amount) && amount > 0) {
+                targetValueInput.value = (currentBalance + amount).toString();
+            } else {
+                targetValueInput.value = currentBalance.toString();
+            }
+        }
+
+        amountInput.addEventListener("input", syncTargetValue);
+        form.addEventListener("submit", syncTargetValue);
+    })();
+</script>
+}

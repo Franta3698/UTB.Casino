@@ -1,0 +1,12 @@
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+    // jQuery Validation standardně očekává tečku jako desetinný oddělovač.
+    // V českém formuláři povolíme čárku i tečku.
+    if (window.jQuery && jQuery.validator) {
+        jQuery.validator.methods.number = function (value, element) {
+            return this.optional(element) || /^-?\d+(?:[,.]\d+)?$/.test(value.trim());
+        };
+    }
+</script>
