@@ -26,6 +26,7 @@ public class GameSessionRepository : Repository<GameSession, int>, IGameSessionR
             .ToList();
     }
 
+<<<<<<< HEAD
     public IList<GameSession> GetLatestByGame(int accountId)
     {
         var gameIds = _context.GameSessions
@@ -53,6 +54,8 @@ public class GameSessionRepository : Repository<GameSession, int>, IGameSessionR
         return latestSessions;
     }
 
+=======
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
     public GameSession? CreateWithBet(
         int accountId,
         int gameId,

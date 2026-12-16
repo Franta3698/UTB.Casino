@@ -44,11 +44,14 @@ public class GameSessionAppService : IGameSessionAppService
         return _sessions.GetHistory(accountId);
     }
 
+<<<<<<< HEAD
     public IList<GameSession> GetLatestByGame(int accountId)
     {
         return _sessions.GetLatestByGame(accountId);
     }
 
+=======
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
     public GameSession? GetById(int id)
     {
         return _sessions.GetById(id);

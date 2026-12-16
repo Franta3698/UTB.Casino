@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 ﻿using Microsoft.AspNetCore.Identity;
+=======
+using Microsoft.AspNetCore.Identity;
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
 using Microsoft.EntityFrameworkCore;
 using UTB.Casino.Application.Abstraction;
 using UTB.Casino.Application.Implementation;
@@ -11,10 +15,14 @@ using UTB.Casino.Infrastructure.Repository;
 var builder = WebApplication.CreateBuilder(args);
 
 // MVC a uživatelská session pro dočasné nastavení her
+<<<<<<< HEAD
 builder.Services.AddControllersWithViews(options =>
 {
     options.ModelBinderProviders.Insert(0, new UTB.Casino.Web.ModelBinding.FlexibleDecimalModelBinderProvider());
 });
+=======
+builder.Services.AddControllersWithViews();
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {

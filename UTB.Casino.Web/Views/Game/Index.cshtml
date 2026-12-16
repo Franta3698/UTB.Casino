@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 @model UTB.Casino.Application.ViewModels.GameLobbyViewModel
+=======
+@model IList<UTB.Casino.Domain.Entities.Game>
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
 
 @{
     ViewData["Title"] = "Herní lobby";
@@ -13,7 +17,11 @@
         <p class="text-secondary mb-0">
             Zůstatek:
             <strong class="text-light">
+<<<<<<< HEAD
                 @Model.Balance.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("cs-CZ")) @Model.Currency
+=======
+                @(((decimal)ViewBag.Balance).ToString("N2")) Kč
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
             </strong>
         </p>
     </div>
@@ -23,6 +31,7 @@
     </a>
 </div>
 
+<<<<<<< HEAD
 @if (TempData["GameError"] is string gameError)
 {
     <div class="alert alert-danger" role="alert">@gameError</div>
@@ -32,6 +41,11 @@
     @foreach (var item in Model.Games)
     {
         var game = item.Game;
+=======
+<div class="row g-4">
+    @foreach (var game in Model)
+    {
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
         <div class="col-md-4">
             <div class="game-tile h-100">
                 <div class="game-symbol">
@@ -43,10 +57,16 @@
                 <p>@game.Description</p>
 
                 <p class="text-secondary">
+<<<<<<< HEAD
                     Minimální sázka: @game.Cost.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("cs-CZ")) Kč
                 </p>
 
 
+=======
+                    Minimální sázka: @game.Cost.ToString("N2") Kč
+                </p>
+
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
                 <a asp-action="Play"
                    asp-route-id="@game.Id"
                    class="btn btn-gold">
@@ -55,4 +75,8 @@
             </div>
         </div>
     }
+<<<<<<< HEAD
 </div>
+=======
+</div>
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa

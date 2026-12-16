@@ -1,10 +1,17 @@
+<<<<<<< HEAD
 using System.Globalization;
+=======
+﻿using System.Globalization;
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UTB.Casino.Application.Abstraction;
 using UTB.Casino.Application.ViewModels;
+<<<<<<< HEAD
 using UTB.Casino.Domain.Entities;
+=======
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
 
 namespace UTB.Casino.Web.Controllers;
 
@@ -30,6 +37,7 @@ public class GameController : Controller
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var account = _accounts.GetByUserId(userId);
 
+<<<<<<< HEAD
         if (account == null)
         {
             return NotFound();
@@ -48,6 +56,11 @@ public class GameController : Controller
         };
 
         return View(model);
+=======
+        ViewBag.Balance = account?.Balance ?? 0m;
+
+        return View(_games.SelectAll());
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
     }
 
     [HttpGet]
@@ -95,6 +108,7 @@ public class GameController : Controller
             model.RouletteNumber = rouletteNumber;
         }
 
+<<<<<<< HEAD
         var account = _accounts.GetByUserId(
             int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!));
 
@@ -113,6 +127,8 @@ public class GameController : Controller
             }
         }
 
+=======
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
         return View(model);
     }
 
@@ -197,6 +213,7 @@ public class GameController : Controller
             return View(model);
         }
 
+<<<<<<< HEAD
         if (model.Bet > account.Balance)
         {
             ModelState.AddModelError(
@@ -206,6 +223,8 @@ public class GameController : Controller
             return View(model);
         }
 
+=======
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
         var session = _sessions.Play(
             account.Id,
             game.Id,
@@ -256,7 +275,11 @@ public class GameController : Controller
                     ? model.Bet * 2m
                     : 0m;
 
+<<<<<<< HEAD
             result = $"Automaty: {first} | {second} | {third}. {(payout > 0 ? "Výhra" : "Prohra")}";
+=======
+            result = $"Automaty: {first} | {second} | {third}. Výplata: {payout:N2} Kč";
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
         }
         else
         {
@@ -280,12 +303,21 @@ public class GameController : Controller
                 "Hru se nepodařilo dokončit a výhru zaúčtovat. " +
                 "Kontaktujte administrátora.";
 
+<<<<<<< HEAD
             return RedirectToAction(nameof(Index));
         }
 
         TempData["LastPlayedSessionId"] = session.Id;
 
         return RedirectToAction(nameof(Play), new { id = model.GameId });
+=======
+            return RedirectToAction(nameof(History));
+        }
+
+        TempData["GameResult"] = $"{result} | Výplata: {payout:N2} Kč";
+
+        return RedirectToAction(nameof(History));
+>>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
     }
 
     private void SaveGameSettings(string userId, PlayViewModel model)
