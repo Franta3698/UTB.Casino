@@ -25,6 +25,7 @@ public class TransactionController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Edit(Transaction x)
     {
+        ModelState.Remove(nameof(Transaction.Account));
         if (!ModelState.IsValid)
         {
             return View(x);

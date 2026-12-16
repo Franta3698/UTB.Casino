@@ -1,11 +1,25 @@
 using System.ComponentModel.DataAnnotations;
+
 namespace UTB.Casino.Domain.Entities;
+
 public class Bonus : Entity<int>
 {
-    [Required, StringLength(100)] public string Title { get; set; } = string.Empty;
-    [Required, Range(typeof(decimal), "0.01", "100000")] public decimal Amount { get; set; }
-    [Required] public DateTime ValidUntil { get; set; }
-    [Required] public bool IsUsed { get; set; }
-    [Required] public int AccountId { get; set; }
-    public Account Account { get; set; } = null!;
+    [Required, StringLength(100)]
+    public string Title { get; set; } = string.Empty;
+
+    [Required, Range(typeof(decimal), "0.01", "100000")]
+    public decimal Amount { get; set; }
+
+    [Required]
+    public DateTime ValidUntil { get; set; }
+
+    [Required]
+    public bool IsUsed { get; set; }
+
+    [Required]
+    public int AccountId { get; set; }
+
+    // Navigační vlastnost je nullable: formulář posílá AccountId,
+    // nikoliv celý objekt Account. Vztah v EF zůstává povinný díky AccountId.
+    public Account? Account { get; set; }
 }

@@ -3,58 +3,46 @@
 <h1>Upravit herní relaci</h1>
 
 <form asp-action="Edit" method="post">
+    @Html.AntiForgeryToken()
     <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
     <div class="mb-3">
-        <label asp-for="GameId" class="form-label">
-        </label>
-
-        <input asp-for="GameId" class="form-control" />
+        <label asp-for="GameId" class="form-label">ID hry</label>
+        <input asp-for="GameId" type="number" min="1" class="form-control" />
+        <span asp-validation-for="GameId" class="text-danger"></span>
     </div>
-
     <div class="mb-3">
-        <label asp-for="AccountId" class="form-label">
-        </label>
-
-        <input asp-for="AccountId" class="form-control" />
+        <label asp-for="AccountId" class="form-label">ID účtu</label>
+        <input asp-for="AccountId" type="number" min="1" class="form-control" />
+        <span asp-validation-for="AccountId" class="text-danger"></span>
     </div>
-
     <div class="mb-3">
-        <label asp-for="StartTime" class="form-label">
-        </label>
-
-        <input asp-for="StartTime" class="form-control" />
+        <label asp-for="StartTime" class="form-label">Začátek</label>
+        <input asp-for="StartTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
     </div>
-
     <div class="mb-3">
-        <label asp-for="EndTime" class="form-label">
-        </label>
-
-        <input asp-for="EndTime" class="form-control" />
+        <label asp-for="EndTime" class="form-label">Konec</label>
+        <input asp-for="EndTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+        <span asp-validation-for="EndTime" class="text-danger"></span>
     </div>
-
     <div class="mb-3">
-        <label asp-for="BetAmount" class="form-label">
-        </label>
-
-        <input asp-for="BetAmount" class="form-control" />
+        <label asp-for="BetAmount" class="form-label">Sázka</label>
+        <input asp-for="BetAmount" type="number" step="0.01" min="0" class="form-control" />
+        <span asp-validation-for="BetAmount" class="text-danger"></span>
     </div>
-
     <div class="mb-3">
-        <label asp-for="Exchange" class="form-label">
-        </label>
-
-        <input asp-for="Exchange" class="form-control" />
+        <label asp-for="Exchange" class="form-label">Výplata</label>
+        <input asp-for="Exchange" type="number" step="0.01" min="0" class="form-control" />
+        <span asp-validation-for="Exchange" class="text-danger"></span>
     </div>
-
     <div class="mb-3">
-        <label asp-for="Result" class="form-label">
-        </label>
-
+        <label asp-for="Result" class="form-label">Výsledek</label>
         <input asp-for="Result" class="form-control" />
+        <span asp-validation-for="Result" class="text-danger"></span>
     </div>
-
-    <button class="btn btn-gold">
-        Uložit
-    </button>
+    <button type="submit" class="btn btn-gold">Uložit</button>
+    <a asp-action="Index" class="btn btn-outline-light">Zpět</a>
 </form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

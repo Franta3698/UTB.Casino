@@ -60,9 +60,9 @@ public class GameController : Controller
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    public IActionResult Delete(int id)
+    public IActionResult ToggleActive(int id)
     {
-        return _games.Delete(id)
+        return _games.ToggleActive(id)
             ? RedirectToAction(nameof(Index))
             : NotFound();
     }

@@ -25,6 +25,8 @@ public class GameSessionController : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public IActionResult Edit(GameSession x)
     {
+        ModelState.Remove(nameof(GameSession.Game));
+        ModelState.Remove(nameof(GameSession.Account));
         if (!ModelState.IsValid)
         {
             return View(x);

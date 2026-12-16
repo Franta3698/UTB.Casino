@@ -6,5 +6,6 @@ public interface IGameAppService
     Game? GetById(int id);
     void Create(Game game);
     bool Delete(int id);
+    bool ToggleActive(int id);
     bool Edit(Game game);
 }

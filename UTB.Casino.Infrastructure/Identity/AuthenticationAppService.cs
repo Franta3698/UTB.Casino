@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 ﻿using Microsoft.AspNetCore.Identity;
-=======
-using Microsoft.AspNetCore.Identity;
->>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
 using Microsoft.EntityFrameworkCore;
 using UTB.Casino.Application.Abstraction;
 using UTB.Casino.Application.ViewModels;
@@ -101,7 +97,6 @@ public class AuthenticationAppService : IAuthenticationAppService
         }
 
         var login = model.Username.Trim();
-<<<<<<< HEAD
 
         // Nejprve hledáme podle uživatelského jména.
         // Normalizované hodnoty umožňují přihlášení bez ohledu na velikost písmen.
@@ -115,18 +110,6 @@ public class AuthenticationAppService : IAuthenticationAppService
             var normalizedEmail = _userManager.NormalizeEmail(login);
             user = await _dbContext.Users.FirstOrDefaultAsync(
                 item => item.NormalizedEmail == normalizedEmail);
-=======
-        var normalizedUsername = _userManager.NormalizeName(login);
-
-        // Nejprve hledáme podle uživatelského jména.
-        var user = await _userManager.FindByNameAsync(normalizedUsername);
-
-        // Pokud nebyl nalezen, zkusíme e-mailovou adresu.
-        if (user == null)
-        {
-            var normalizedEmail = _userManager.NormalizeEmail(login);
-            user = await _userManager.FindByEmailAsync(normalizedEmail);
->>>>>>> 0ceb6d8aef38cbfa368dc46f2dcd2d47c9b217aa
         }
 
         if (user == null)
