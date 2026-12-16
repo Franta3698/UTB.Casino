@@ -26,6 +26,7 @@
         </div>
     </div>
 
+
     <div class="card bg-dark text-light border-secondary mt-4">
         <div class="card-body p-4">
 
@@ -99,6 +100,58 @@
 
         </div>
     </div>
+
+    <div class="card bg-dark text-light border-secondary mt-4">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h3 class="mb-0">Dostupné bonusy</h3>
+                <span class="text-secondary small">Bonusy přiřazené k vašemu účtu</span>
+            </div>
+
+            @if (TempData["BonusSuccess"] is string successMessage)
+            {
+                <div class="alert alert-success" role="alert">@successMessage</div>
+            }
+            @if (TempData["BonusError"] is string errorMessage)
+            {
+                <div class="alert alert-danger" role="alert">@errorMessage</div>
+            }
+
+            @if (Model.AvailableBonuses.Count > 0)
+            {
+                <div class="row g-3">
+                    @foreach (var bonus in Model.AvailableBonuses)
+                    {
+                        <div class="col-md-6">
+                            <div class="border border-secondary rounded p-3 h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-2">
+                                    <h5 class="mb-1">@bonus.Title</h5>
+                                    <span class="badge text-bg-warning">@bonus.Amount.ToString("N2") kreditů</span>
+                                </div>
+                                <p class="text-secondary small mb-3">
+                                    Platnost do: @bonus.ValidUntil.ToLocalTime().ToString("d. M. yyyy HH:mm")
+                                </p>
+                                <form asp-controller="Wallet" asp-action="RedeemBonus" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="bonusId" value="@bonus.Id" />
+                                    <button type="submit" class="btn btn-gold">
+                                        Vyzvednout bonus
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-secondary mb-0">
+                    Momentálně nemáte žádné dostupné bonusy.
+                </p>
+            }
+        </div>
+    </div>
+
 
 </div>
 

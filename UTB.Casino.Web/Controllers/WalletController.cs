@@ -35,10 +35,47 @@ public class WalletController : Controller
 
         var model = new WalletViewModel
         {
-            Balance = account.Balance
+            Balance = account.Balance,
+            AvailableBonuses = _accounts.GetAvailableBonuses(id).ToList()
         };
 
         return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult RedeemBonus(int bonusId)
+    {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if (!int.TryParse(userId, out int id))
+        {
+            return Unauthorized();
+        }
+
+        if (bonusId <= 0)
+        {
+            TempData["BonusError"] = "Neplatný bonus.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        try
+        {
+            if (_accounts.RedeemBonus(bonusId, id))
+            {
+                TempData["BonusSuccess"] = "Bonus byl úspěšně vyzvednut a kredity byly připsány na účet.";
+            }
+            else
+            {
+                TempData["BonusError"] = "Bonus nelze vyzvednout. Mohl již být použit, vypršela jeho platnost nebo vám nepatří.";
+            }
+        }
+        catch
+        {
+            TempData["BonusError"] = "Vyzvednutí bonusu se nezdařilo. Zkuste to prosím znovu.";
+        }
+
+        return RedirectToAction(nameof(Index));
     }
 
     [HttpPost]
@@ -83,6 +120,7 @@ public class WalletController : Controller
 
         return RedirectToAction(nameof(Index));
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Withdraw(decimal amount)
