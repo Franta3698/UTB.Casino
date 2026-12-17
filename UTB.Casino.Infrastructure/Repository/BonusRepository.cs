@@ -46,8 +46,7 @@ public class BonusRepository : Repository<Bonus, int>, IBonusRepository
                 dbTransaction.Rollback();
                 return false;
             }
-
-            // Podmíněná aktualizace zabrání dvojímu vyzvednutí stejného bonusu.
+            
             var claimed = _context.Bonuses
                 .Where(b => b.Id == bonusId
                     && b.AccountId == bonus.AccountId

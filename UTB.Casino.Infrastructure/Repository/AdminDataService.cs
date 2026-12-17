@@ -32,7 +32,7 @@ public class AdminDataService : IAdminDataService
 
     public bool Save(Bonus v)
     {
-        // Ověříme cizí klíč a přiřadíme existující, EF sledovanou entitu Account.
+        
         var account = _db.Accounts.Find(v.AccountId);
         if (account == null) return false;
 

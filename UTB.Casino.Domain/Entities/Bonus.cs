@@ -20,7 +20,6 @@ public class Bonus : Entity<int>
     [Required]
     public int AccountId { get; set; }
 
-    // Navigační vlastnost je nullable: formulář posílá AccountId,
-    // nikoliv celý objekt Account. Vztah v EF zůstává povinný díky AccountId.
+
     public Account? Account { get; set; }
 }

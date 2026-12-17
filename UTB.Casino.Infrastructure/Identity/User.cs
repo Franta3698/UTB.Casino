@@ -10,6 +10,6 @@ public class User : IdentityUser<int>, IUser<int>
 
     public string? LastName { get; set; }
 
-    // Herní účet uživatele
+
     public Account? Account { get; set; }
 }

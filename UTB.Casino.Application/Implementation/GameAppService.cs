@@ -40,15 +40,13 @@ public class GameAppService : IGameAppService
 
     public bool Edit(Game game)
     {
-        // Načteme existující instanci, kterou už EF Core sleduje.
-        // Nepředáváme do Update novou instanci se stejným primárním klíčem.
+
         var existingGame = _games.GetById(game.Id);
         if (existingGame == null)
         {
             return false;
         }
-
-        // Přeneseme pouze hodnoty, které lze upravovat v administraci.
+        
         existingGame.Name = game.Name;
         existingGame.Description = game.Description;
         existingGame.Cost = game.Cost;

@@ -28,7 +28,8 @@ public sealed class DecimalRangeAttribute : ValidationAttribute
             var amount = Convert.ToDecimal(value, CultureInfo.InvariantCulture);
             return amount >= _minimum && amount <= _maximum;
         }
-        catch (Exception ex) when (ex is FormatException or InvalidCastException or OverflowException)
+        catch (Exception ex) when (
+            ex is FormatException or InvalidCastException or OverflowException)
         {
             return false;
         }
